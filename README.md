@@ -1,31 +1,31 @@
 # progress-board
 
-진행 상황을 휴대폰·노트북 브라우저에서 바로 확인하는 보드 페이지입니다. GitHub Pages로 게시합니다.
+A progress board page for checking work status from a phone or laptop browser. Published with GitHub Pages.
 
-## 보는 방법
+## How to view
 
-1. 게시 주소를 브라우저로 엽니다.
-2. 비밀번호를 입력하고 "열기"를 누릅니다.
-3. "이 기기에서 기억"을 체크하면 그 기기에서는 다음부터 바로 열립니다.
+1. Open the published address in a browser.
+2. Enter the password and press "열기" (Open).
+3. Tick "이 기기에서 기억" (Remember on this device) to open it directly next time on that device. Do not tick it on shared devices.
 
-열린 보드는 20초마다 새로고침되어 새로 게시된 내용을 반영합니다.
+The opened board refreshes every 20 seconds and picks up newly published content.
 
-## 구성
+## Files
 
-`index.html`(잠금 화면과 암호화된 보드), `robots.txt`(검색 수집 거부), `.nojekyll`.
+`index.html` (lock screen and encrypted board), `robots.txt` (asks search engines not to index), `.nojekyll`.
 
-## 보안 방식
+## Security
 
-- 보드 내용은 비밀번호로 암호화한 상태로만 올라갑니다(PBKDF2-SHA256, AES-256-GCM).
-- 복호화는 방문자의 브라우저 안에서만 일어나고, 비밀번호와 평문은 어디로도 전송되지 않습니다.
-- 저장소는 공개라 암호문은 누구나 받을 수 있습니다. 내용을 지키는 것은 비밀번호의 길이와 예측 불가능성입니다.
-- 비밀번호, 계정 정보, 원본 자료는 이 저장소에 넣지 않습니다.
+- Board content is committed only in encrypted form (PBKDF2-SHA256 key derivation, AES-256-GCM).
+- Decryption happens only inside the visitor's browser. The password and plaintext are never sent anywhere.
+- The repository is public, so anyone can download the ciphertext. What protects the content is the length and unpredictability of the password.
+- No passwords, account details or source data are stored in this repository.
 
-## 갱신
+## Updates
 
-원본 보드는 이 저장소 밖에서 관리하며, 바뀌면 다시 암호화해 `index.html`을 덮어씁니다. 게시마다 새 무작위 값을 써서 암호문이 매번 달라집니다.
+The source board is maintained outside this repository. When it changes, it is re-encrypted and `index.html` is replaced. Each publish uses fresh random values, so the ciphertext changes every time.
 
-## 주의
+## Notes
 
-- 비밀번호를 잊으면 열 수 없고, 이 저장소로 복구할 수 없습니다.
-- 비밀번호를 바꾸면 "기억"해 둔 기기에서도 다시 입력해야 합니다.
+- If the password is lost, the page cannot be opened, and it cannot be recovered from this repository.
+- After a password change, devices that remembered the old one must enter the new one.
